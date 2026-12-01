@@ -1,4 +1,14 @@
 services:
+  prometheus:
+    # Loopback only: reach the UI through an authenticated SSH tunnel, never via NSG.
+    ports:
+      - "127.0.0.1:9090:9090"
+
+  grafana:
+    # Loopback only: reach the UI through an authenticated SSH tunnel, never via NSG.
+    ports:
+      - "127.0.0.1:3000:3000"
+
   eureka-server:
     build: !reset null
     image: ${ACR_LOGIN_SERVER:?Set ACR_LOGIN_SERVER}/deathdoku-eureka:${IMAGE_TAG:?Set IMAGE_TAG}
